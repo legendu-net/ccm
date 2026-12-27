@@ -988,24 +988,32 @@ Fields (per key):
 A top-level list — the first entry that is `enabled` wins (see Selection).
 
 ```yaml
+- name: agy
+  type: agent_cli
+  enabled: true
+  prompt: default
+  command: agy
+  model: gemini-helium-low
+  args: ["--model", "{{model}}", "--dangerously-skip-permissions"]
+
 - name: OmniRoute              # unique id, used in error messages/logs
   type: openai_api             # openai_api | agent_cli
   enabled: true
   prompt: default              # references a prompts.yaml key
   base_url: http://localhost:20128/v1
-  model: gpt-5.4
+  model: "user/vcs-commit-message"
   api_key:
-    env: OMNIROUTE_API_KEY     # exactly one of: env | value
-  max_tokens: 300
+    value: YOUR_OMNIROUTE_API_KEY     # exactly one of: env | value
+  timeout: 90
   temperature: 0.2
 
-- name: gemini-cli
+- name: Claude Code
   type: agent_cli
-  enabled: true
+  enabled: false
   prompt: default
-  command: gemini
-  model: gemini-2.5-pro
-  args: ["-m", "{{model}}"]
+  command: claude
+  model: haiku
+  args: ["--model", "{{model}}"]
 ```
 
 Common fields (all entry types):

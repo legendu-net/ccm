@@ -159,7 +159,8 @@ mod tests {
     fn embedded_assets_are_the_ones_written() {
         assert!(PROMPTS_YAML.contains("template:"));
         assert!(PROMPTS_YAML.contains("detail:"));
+        assert!(API_YAML.contains("name: agy"));
         assert!(API_YAML.contains("name: OmniRoute"));
-        assert!(API_YAML.contains("name: gemini-cli"));
+        assert!(API_YAML.contains("name: Claude Code"));
     }
 }
